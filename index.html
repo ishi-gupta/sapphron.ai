@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sapphron</title>
+  <meta name="description" content="Sapphron is in stealth. Formed under pressure.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="Sapphron">
+  <meta property="og:description" content="Formed under pressure.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070d;
+      --ink: #e8ecf8;
+      --dim: #6b7390;
+      --faint: #1a2036;
+      --sapphire: #2b4dff;
+      --ice: #9fb4ff;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* atmosphere */
+    .glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(43, 77, 255, .10), transparent 60%),
+        radial-gradient(900px circle at 50% 120%, rgba(43, 77, 255, .14), transparent 60%);
+      transition: background .2s;
+    }
+    .grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(var(--faint) 1px, transparent 1px),
+        linear-gradient(90deg, var(--faint) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+      opacity: .35;
+    }
+    .grain {
+      position: fixed; inset: -50%; pointer-events: none; z-index: 1; opacity: .06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 1.2s steps(4) infinite;
+    }
+    @keyframes grain {
+      0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); }
+      50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); }
+    }
+
+    /* chrome */
+    header, footer {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px clamp(20px, 5vw, 56px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--dim);
+    }
+    .mark { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .mark svg { width: 22px; height: 22px; }
+    .mark span { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: .42em; }
+    .status { display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--sapphire);
+      box-shadow: 0 0 10px var(--sapphire); animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: .25; box-shadow: none; } }
+
+    /* hero */
+    main {
+      position: relative; z-index: 2; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px 20px 48px;
+    }
+    .gem { width: clamp(120px, 18vw, 170px); margin-bottom: 44px; filter: drop-shadow(0 0 28px rgba(43, 77, 255, .45)); }
+    .gem path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.6s cubic-bezier(.6, 0, .2, 1) forwards; }
+    .gem path:nth-child(2) { animation-delay: .5s; }
+    .gem .shine { animation: shine 6s ease-in-out 3s infinite; opacity: 0; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes shine { 0%, 70%, 100% { opacity: 0; transform: translateX(-60px); } 85% { opacity: .9; transform: translateX(60px); } }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--ice); opacity: .7; margin-bottom: 20px; }
+    h1 {
+      font-weight: 300; font-size: clamp(38px, 7vw, 76px); letter-spacing: -.02em; line-height: 1.02;
+      background: linear-gradient(180deg, #fff 30%, #7d8bb8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sub { margin-top: 18px; color: var(--dim); font-size: clamp(15px, 1.6vw, 17px); }
+
+    .fade { opacity: 0; transform: translateY(8px); animation: in 1s ease forwards; }
+    .d1 { animation-delay: 1.4s; } .d2 { animation-delay: 1.7s; } .d3 { animation-delay: 2s; } .d4 { animation-delay: 2.3s; }
+    @keyframes in { to { opacity: 1; transform: none; } }
+
+    /* form */
+    form { margin-top: 48px; width: min(440px, 100%); display: grid; gap: 10px; }
+    .field {
+      display: flex; align-items: center;
+      border: 1px solid #222a44; background: rgba(10, 14, 28, .7);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .field:focus-within { border-color: var(--sapphire); box-shadow: 0 0 0 1px var(--sapphire), 0 0 30px rgba(43, 77, 255, .25); }
+    .field label { font-family: var(--mono); font-size: 11px; color: var(--sapphire); padding-left: 16px; width: 36px; flex: none; user-select: none; }
+    input, textarea {
+      flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink);
+      font: inherit; font-size: 15px; padding: 15px 14px; resize: none;
+    }
+    textarea { height: 46px; line-height: 1.3; }
+    ::placeholder { color: #4a5274; }
+    button {
+      margin-top: 4px; padding: 15px; border: 1px solid var(--sapphire); cursor: pointer;
+      background: var(--sapphire); color: #fff; font-family: var(--mono); font-size: 12px;
+      letter-spacing: .3em; text-transform: uppercase; transition: background .25s, color .25s, box-shadow .25s;
+    }
+    button:hover { background: transparent; color: var(--ice); box-shadow: 0 0 30px rgba(43, 77, 255, .35); }
+    button:disabled { opacity: .5; cursor: wait; }
+    .hp { position: absolute; left: -9999px; }
+    .msg { min-height: 18px; margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ice); }
+    .msg.err { color: #ff6b81; }
+
+    @media (max-width: 560px) {
+      header .status span, footer .serial { display: none; }
+      form { margin-top: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .fade { opacity: 1; transform: none; }
+      .gem path { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <a class="mark" href="/" aria-label="Sapphron">
+      <svg viewBox="0 0 64 64" fill="none" stroke="url(#mk)" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#2b4dff"/></linearGradient></defs>
+        <path d="M23 16h18l11 11-20 23-20-23z"/><path d="M12 27h40M23 16l-3 11 12 23 12-23-3-11M32 16v11"/>
+      </svg>
+      <span>SAPPHRON</span>
+    </a>
+    <div class="status"><i class="dot"></i><span>Status — Stealth</span></div>
+  </header>
+
+  <main>
+    <svg class="gem" viewBox="0 0 120 110" fill="none" stroke-linejoin="round" aria-hidden="true">
+      <defs>
+        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c9d4ff"/><stop offset=".5" stop-color="#5a78ff"/><stop offset="1" stop-color="#2b4dff"/>
+        </linearGradient>
+        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="cut"><path d="M40 12h40l26 26-46 62-46-62z"/></clipPath>
+      </defs>
+      <path d="M40 12h40l26 26-46 62-46-62z" stroke="url(#gg)" stroke-width="1.6"/>
+      <path d="M14 38h92M40 12l-8 26 28 62 28-62-8-26M60 12v26M32 38l14-26M88 38l-14-26M46 38l14-26 14 26" stroke="url(#gg)" stroke-width="1" opacity=".75"/>
+      <g clip-path="url(#cut)"><rect class="shine" x="30" y="0" width="22" height="110" fill="url(#sh)" transform="skewX(-20)"/></g>
+    </svg>
+
+    <p class="eyebrow fade d1">Signal 001</p>
+    <h1 class="fade d2">Formed under pressure.</h1>
+    <p class="sub fade d3">We're building quietly. Leave a signal.</p>
+
+    <form id="contact" class="fade d4" novalidate>
+      <div class="field">
+        <label for="email">&gt;</label>
+        <input id="email" name="email" type="email" placeholder="you@domain.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="message">//</label>
+        <textarea id="message" name="message" placeholder="Why you're here (optional)" maxlength="1000"></textarea>
+      </div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Transmit</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer>
+    <span>© 2026 Sapphron</span>
+    <span class="serial">SPR—0001</span>
+  </footer>
+
+  <script>
+    // Where submissions are delivered. FormSubmit forwards each one to this inbox.
+    // The first submission sends a one-time activation email to the address; click it to start receiving.
+    const CONTACT_EMAIL = "hello@sapphron.ai";
+    const ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+
+    const form = document.getElementById("contact");
+    const msg = document.getElementById("msg");
+    const btn = form.querySelector("button");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.className = "msg";
+      const email = form.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = "Invalid frequency.";
+        msg.classList.add("err");
+        form.email.focus();
+        return;
+      }
+      if (form._honey.value) return; // bot
+
+      btn.disabled = true;
+      msg.textContent = "Transmitting…";
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email,
+            message: form.message.value.trim() || "(no message)",
+            _subject: "Sapphron — new signal",
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        msg.textContent = "Signal received. We'll find you.";
+      } catch {
+        msg.textContent = "Signal lost. Try again.";
+        msg.classList.add("err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // cursor-follow glow
+    const glow = document.querySelector(".glow");
+    addEventListener("pointermove", (e) => {
+      glow.style.setProperty("--mx", e.clientX + "px");
+      glow.style.setProperty("--my", e.clientY + "px");
+    });
+  </script>
+</body>
+</html>
