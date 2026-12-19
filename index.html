@@ -4,22 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sapphron</title>
-  <meta name="description" content="Sapphron is in stealth. Formed under pressure.">
-  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="Sapphron is in stealth. Rare by design.">
+  <meta name="theme-color" content="#0b0706">
   <meta property="og:title" content="Sapphron">
-  <meta property="og:description" content="Formed under pressure.">
+  <meta property="og:description" content="Rare by design.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05070d;
-      --ink: #e8ecf8;
-      --dim: #6b7390;
-      --faint: #1a2036;
-      --sapphire: #2b4dff;
-      --ice: #9fb4ff;
+      --bg: #0b0706;
+      --ink: #f3ebe1;
+      --dim: #8a7a6c;
+      --faint: #2a1d16;
+      --saffron: #f2a71b;
+      --thread: #c8202f;
+      --ember: #e2531f;
+      --serif: "Instrument Serif", Georgia, serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
     }
@@ -40,8 +42,8 @@
     .glow {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(43, 77, 255, .10), transparent 60%),
-        radial-gradient(900px circle at 50% 120%, rgba(43, 77, 255, .14), transparent 60%);
+        radial-gradient(600px circle at var(--mx, 50%) var(--my, 40%), rgba(242, 167, 27, .09), transparent 60%),
+        radial-gradient(900px circle at 50% 120%, rgba(200, 32, 47, .16), transparent 60%);
       transition: background .2s;
     }
     .grid {
@@ -77,28 +79,36 @@
     .mark span { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: .42em; }
     .status { display: flex; align-items: center; gap: 10px; }
     .dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--sapphire);
-      box-shadow: 0 0 10px var(--sapphire); animation: pulse 2.4s ease-in-out infinite;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--thread);
+      box-shadow: 0 0 10px var(--thread); animation: pulse 2.4s ease-in-out infinite;
     }
     @keyframes pulse { 50% { opacity: .25; box-shadow: none; } }
 
     /* hero */
     main {
-      position: relative; z-index: 2; flex: 1;
+      position: relative; z-index: 2; flex: 1; isolation: isolate;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px 20px 48px;
     }
-    .gem { width: clamp(120px, 18vw, 170px); margin-bottom: 44px; filter: drop-shadow(0 0 28px rgba(43, 77, 255, .45)); }
-    .gem path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.6s cubic-bezier(.6, 0, .2, 1) forwards; }
-    .gem path:nth-child(2) { animation-delay: .5s; }
-    .gem .shine { animation: shine 6s ease-in-out 3s infinite; opacity: 0; }
+    .bloom {
+      position: absolute; top: 50%; left: 50%; width: 900px; height: 900px; z-index: -1; pointer-events: none;
+      transform: translate(-50%, -62%) scale(.3); opacity: 0; border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 167, 27, .22), rgba(226, 83, 31, .08) 35%, transparent 65%);
+      animation: steep 5s cubic-bezier(.2, .7, .2, 1) .9s forwards, breathe 7s ease-in-out 6s infinite;
+    }
+    @keyframes steep { to { opacity: 1; transform: translate(-50%, -62%) scale(1); } }
+    @keyframes breathe { 50% { opacity: .65; transform: translate(-50%, -62%) scale(.92); } }
+    .threads { width: clamp(110px, 15vw, 150px); margin-bottom: 40px; overflow: visible; filter: drop-shadow(0 0 18px rgba(226, 83, 31, .5)); }
+    .threads path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 2.2s cubic-bezier(.6, 0, .2, 1) forwards; }
+    .threads path:nth-child(2) { animation-delay: .25s; } .threads path:nth-child(3) { animation-delay: .5s; }
+    .threads g { transform-origin: 60px 150px; animation: sway 9s ease-in-out 2.5s infinite; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes shine { 0%, 70%, 100% { opacity: 0; transform: translateX(-60px); } 85% { opacity: .9; transform: translateX(60px); } }
+    @keyframes sway { 50% { transform: rotate(2.5deg); } }
 
-    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--ice); opacity: .7; margin-bottom: 20px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--saffron); opacity: .8; margin-bottom: 20px; }
     h1 {
-      font-weight: 300; font-size: clamp(38px, 7vw, 76px); letter-spacing: -.02em; line-height: 1.02;
-      background: linear-gradient(180deg, #fff 30%, #7d8bb8);
+      font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 8.5vw, 96px); letter-spacing: -.01em; line-height: 1;
+      background: linear-gradient(180deg, #fff6e8 25%, #d9a45a);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .sub { margin-top: 18px; color: var(--dim); font-size: clamp(15px, 1.6vw, 17px); }
@@ -111,28 +121,28 @@
     form { margin-top: 48px; width: min(440px, 100%); display: grid; gap: 10px; }
     .field {
       display: flex; align-items: center;
-      border: 1px solid #222a44; background: rgba(10, 14, 28, .7);
+      border: 1px solid #33241b; background: rgba(20, 12, 9, .7);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       transition: border-color .25s, box-shadow .25s;
     }
-    .field:focus-within { border-color: var(--sapphire); box-shadow: 0 0 0 1px var(--sapphire), 0 0 30px rgba(43, 77, 255, .25); }
-    .field label { font-family: var(--mono); font-size: 11px; color: var(--sapphire); padding-left: 16px; width: 36px; flex: none; user-select: none; }
+    .field:focus-within { border-color: var(--saffron); box-shadow: 0 0 0 1px var(--saffron), 0 0 30px rgba(242, 167, 27, .22); }
+    .field label { font-family: var(--mono); font-size: 11px; color: var(--ember); padding-left: 16px; width: 36px; flex: none; user-select: none; }
     input, textarea {
       flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink);
       font: inherit; font-size: 15px; padding: 15px 14px; resize: none;
     }
     textarea { height: 46px; line-height: 1.3; }
-    ::placeholder { color: #4a5274; }
+    ::placeholder { color: #5e4e43; }
     button {
-      margin-top: 4px; padding: 15px; border: 1px solid var(--sapphire); cursor: pointer;
-      background: var(--sapphire); color: #fff; font-family: var(--mono); font-size: 12px;
+      margin-top: 4px; padding: 15px; border: 1px solid var(--saffron); cursor: pointer;
+      background: var(--saffron); color: #1a0f08; font-weight: 500; font-family: var(--mono); font-size: 12px;
       letter-spacing: .3em; text-transform: uppercase; transition: background .25s, color .25s, box-shadow .25s;
     }
-    button:hover { background: transparent; color: var(--ice); box-shadow: 0 0 30px rgba(43, 77, 255, .35); }
+    button:hover { background: transparent; color: var(--saffron); box-shadow: 0 0 30px rgba(242, 167, 27, .3); }
     button:disabled { opacity: .5; cursor: wait; }
     .hp { position: absolute; left: -9999px; }
-    .msg { min-height: 18px; margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ice); }
-    .msg.err { color: #ff6b81; }
+    .msg { min-height: 18px; margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--saffron); }
+    .msg.err { color: #ff5a4f; }
 
     @media (max-width: 560px) {
       header .status span, footer .serial { display: none; }
@@ -141,7 +151,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .fade { opacity: 1; transform: none; }
-      .gem path { stroke-dashoffset: 0; }
+      .threads path { stroke-dashoffset: 0; } .bloom { opacity: 1; transform: translate(-50%, -62%); }
     }
   </style>
 </head>
@@ -152,9 +162,9 @@
 
   <header>
     <a class="mark" href="/" aria-label="Sapphron">
-      <svg viewBox="0 0 64 64" fill="none" stroke="url(#mk)" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
-        <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#2b4dff"/></linearGradient></defs>
-        <path d="M23 16h18l11 11-20 23-20-23z"/><path d="M12 27h40M23 16l-3 11 12 23 12-23-3-11M32 16v11"/>
+      <svg viewBox="0 0 64 64" fill="none" stroke="url(#mk)" stroke-width="3.6" stroke-linecap="round" aria-hidden="true">
+        <defs><linearGradient id="mk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7b733"/><stop offset=".55" stop-color="#e2531f"/><stop offset="1" stop-color="#c8202f"/></linearGradient></defs>
+        <path d="M32 56C31 41 22 28 14 10"/><path d="M32 56C33 41 31 25 32 6"/><path d="M32 56C33 41 42 28 50 10"/>
       </svg>
       <span>SAPPHRON</span>
     </a>
@@ -162,24 +172,23 @@
   </header>
 
   <main>
-    <svg class="gem" viewBox="0 0 120 110" fill="none" stroke-linejoin="round" aria-hidden="true">
+    <div class="bloom" aria-hidden="true"></div>
+    <svg class="threads" viewBox="0 0 120 150" fill="none" stroke-linecap="round" aria-hidden="true">
       <defs>
-        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#c9d4ff"/><stop offset=".5" stop-color="#5a78ff"/><stop offset="1" stop-color="#2b4dff"/>
+        <linearGradient id="th" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#f7c04a"/><stop offset=".45" stop-color="#e8621f"/><stop offset="1" stop-color="#b3122e"/>
         </linearGradient>
-        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-        <clipPath id="cut"><path d="M40 12h40l26 26-46 62-46-62z"/></clipPath>
       </defs>
-      <path d="M40 12h40l26 26-46 62-46-62z" stroke="url(#gg)" stroke-width="1.6"/>
-      <path d="M14 38h92M40 12l-8 26 28 62 28-62-8-26M60 12v26M32 38l14-26M88 38l-14-26M46 38l14-26 14 26" stroke="url(#gg)" stroke-width="1" opacity=".75"/>
-      <g clip-path="url(#cut)"><rect class="shine" x="30" y="0" width="22" height="110" fill="url(#sh)" transform="skewX(-20)"/></g>
+      <g stroke="url(#th)">
+        <path d="M60 146C58 108 40 74 22 30" stroke-width="3"/>
+        <path d="M60 146C62 104 57 62 60 14" stroke-width="3.2"/>
+        <path d="M60 146C62 108 80 74 98 30" stroke-width="3"/>
+      </g>
     </svg>
 
-    <p class="eyebrow fade d1">Signal 001</p>
-    <h1 class="fade d2">Formed under pressure.</h1>
-    <p class="sub fade d3">We're building quietly. Leave a signal.</p>
+    <p class="eyebrow fade d1">Thread 001</p>
+    <h1 class="fade d2">Rare by <em>design.</em></h1>
+    <p class="sub fade d3">Harvested by hand. Built in the quiet.</p>
 
     <form id="contact" class="fade d4" novalidate>
       <div class="field">
@@ -198,7 +207,7 @@
 
   <footer>
     <span>© 2026 Sapphron</span>
-    <span class="serial">SPR—0001</span>
+    <span class="serial">Three threads</span>
   </footer>
 
   <script>
@@ -232,7 +241,7 @@
           body: JSON.stringify({
             email,
             message: form.message.value.trim() || "(no message)",
-            _subject: "Sapphron — new signal",
+            _subject: "Sapphron — new trace",
             _template: "table",
             _captcha: "false",
           }),
